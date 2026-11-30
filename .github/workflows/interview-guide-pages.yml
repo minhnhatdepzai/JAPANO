@@ -1,0 +1,88 @@
+name: Publish interview guide to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - docs/interview-guide/**
+      - .github/workflows/interview-guide-pages.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: interview-guide-pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout guide source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          sparse-checkout: docs/interview-guide
+
+      - name: Validate and package only public guide files
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import re
+          import shutil
+          import subprocess
+          import tempfile
+          import xml.etree.ElementTree as ET
+
+          source = Path('docs/interview-guide')
+          output = Path('_site')
+          output.mkdir()
+          public_files = ('index.html', 'japano-ai-fullstack.svg', 'japano-ai-fullstack.png')
+          for name in public_files:
+              path = source / name
+              assert path.is_file() and not path.is_symlink(), name
+              shutil.copyfile(path, output / name)
+
+          html = (source / 'index.html').read_text()
+          scripts = re.findall(r'<script>([\s\S]*?)</script>', html)
+          assert len(scripts) == 1, 'Expected one standalone script'
+          with tempfile.NamedTemporaryFile(suffix='.js', mode='w') as script:
+              script.write(scripts[0])
+              script.flush()
+              subprocess.run(['node', '--check', script.name], check=True)
+          ET.parse(source / 'japano-ai-fullstack.svg')
+          manifest = json.loads((source / 'version.json').read_text())
+          manifest['sourceCommit'] = os.environ['GITHUB_SHA']
+          manifest['sha256'] = {
+              name: hashlib.sha256((output / name).read_bytes()).hexdigest()
+              for name in public_files
+          }
+          (output / 'version.json').write_text(json.dumps(manifest, indent=2) + '\n')
+          (output / '.nojekyll').touch()
+          print('Packaged:', ', '.join(sorted(p.name for p in output.iterdir())))
+          PY
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
+
+      - name: Upload static guide
+        uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
+        with:
+          path: _site
+
+      - name: Deploy GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5

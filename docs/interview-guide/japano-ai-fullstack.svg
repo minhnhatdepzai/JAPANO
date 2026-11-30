@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="640" viewBox="0 0 1120 640" role="img" aria-labelledby="architecture-title architecture-desc">
+  <title id="architecture-title">JAPANO — Luồng Full-stack, AI tạo ảnh và AI gợi ý</title>
+  <desc id="architecture-desc">Client gửi request đến Express API. Web đi qua BFF; Android và Admin gọi API. Domain sử dụng state trong một process và đồng bộ MongoDB. API điều phối ba nhánh: mua hàng, AI thử đồ và hệ gợi ý cùng Ori. Nhánh ảnh dùng CV, GPU queue, FASHN hoặc FLUX theo ca rồi quality gate. Gợi ý xếp hạng sản phẩm; Ori đọc catalog và ground câu trả lời. Kết quả được API trả lại client. Các nhánh LLM tùy cấu hình; không mô tả một vector RAG tài liệu.</desc>
+  <defs>
+    <marker id="arrow-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 8 5 0 9" fill="none" stroke="#686868" stroke-width="1.5"/></marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 8 5 0 9" fill="none" stroke="#c43a30" stroke-width="1.5"/></marker>
+  </defs>
+  <style>
+    text{font-family:Arial,Helvetica,sans-serif;fill:#141414}.label{font-size:11px;letter-spacing:1px;fill:#686868}.heading{font-size:18px;font-weight:700}.body{font-size:14px}.note{font-size:12px;fill:#686868}.accent{fill:#9e2b23}.node{fill:#fff;stroke:#cfcfc9;stroke-width:1}.soft{fill:#f7f7f5;stroke:#e5e5e0}.api{fill:#fbeeec;stroke:#c43a30}.edge{fill:none;stroke:#686868;stroke-width:1.2;marker-end:url(#arrow-ink)}.data{fill:none;stroke:#686868;stroke-width:1.2;stroke-dasharray:5 4;marker-start:url(#arrow-ink);marker-end:url(#arrow-ink)}.response{fill:none;stroke:#c43a30;stroke-width:1.2;marker-end:url(#arrow-red)}
+  </style>
+  <rect width="1120" height="640" fill="#fff"/>
+  <text x="24" y="22" class="label">ĐẦU VÀO / GIAO DIỆN</text><text x="400" y="22" class="label">ĐIỀU PHỐI / NGHIỆP VỤ</text><text x="776" y="22" class="label">STATE / PERSISTENCE</text>
+  <rect class="node" x="24" y="40" width="320" height="86" rx="4"/>
+  <text class="heading" x="44" y="72">Web · Android · Admin</text>
+  <text class="note" x="44" y="97">Web → BFF cùng origin; mobile → API</text>
+  <path class="edge" d="M344 83H394"/>
+  <rect class="api" x="400" y="40" width="320" height="86" rx="4"/>
+  <text class="heading" x="420" y="72">Express API</text><text class="note" x="420" y="97">Validate · quyền theo route · domain</text>
+  <path class="data" d="M726 83H770"/>
+  <rect class="soft" x="776" y="40" width="320" height="86" rx="4"/>
+  <text class="heading" x="796" y="72">Store → MongoDB</text><text class="note" x="796" y="97">Một process; JSON fallback là demo</text>
+  <path class="edge" d="M560 126V170H184V202"/><path class="edge" d="M560 170V202"/><path class="edge" d="M560 170H936V202"/>
+  <text class="label" x="24" y="191">A / FULL-STACK</text><text class="label" x="400" y="191">B / AI TẠO ẢNH</text><text class="label" x="776" y="191">C / GỢI Ý &amp; ORI</text>
+  <rect class="node" x="24" y="208" width="320" height="200" rx="4"/><rect class="node" x="400" y="208" width="320" height="200" rx="4"/><rect class="node" x="776" y="208" width="320" height="200" rx="4"/>
+  <text class="heading" x="44" y="244">Luồng mua hàng</text>
+  <text class="body" x="44" y="275">Catalog → Cart → Checkout</text>
+  <text class="body" x="44" y="301">Server tính giá · voucher · stock</text>
+  <text class="body" x="44" y="327">Order / items giữ snapshot</text>
+  <text class="body" x="44" y="353">COD · Stripe Test · VNPay Sandbox</text>
+  <text class="note" x="44" y="387">Xác minh payment; chuyển trạng thái hợp lệ</text>
+  <text class="heading" x="420" y="244">Luồng thử trang phục</text>
+  <text class="body" x="420" y="275">Ảnh + garment → Policy / CV</text>
+  <text class="body" x="420" y="301">GPU queue / arbiter → Worker</text>
+  <text class="body" x="420" y="327">FASHN hoặc FLUX theo ca</text>
+  <text class="body" x="420" y="353">Quality gate → chấp nhận / từ chối</text>
+  <text class="note" x="420" y="387">Đo cơ thể và try-on là hai khả năng riêng</text>
+  <text class="heading" x="796" y="244">Luồng chọn &amp; tư vấn</text>
+  <text class="body" x="796" y="275">Hành vi + catalog → Đặc trưng</text>
+  <text class="body" x="796" y="301">Ensemble JS → Lọc / xếp hạng</text>
+  <text class="body" x="796" y="327">Ori: câu hỏi → Truy hồi state</text>
+  <text class="body" x="796" y="353">Ground facts; LLM tùy cấu hình</text>
+  <text class="note" x="796" y="387">Chưa có vector RAG tài liệu đầy đủ</text>
+  <path class="edge" d="M184 408V426"/><path class="edge" d="M560 408V426"/><path class="edge" d="M936 408V426"/>
+  <rect class="soft" x="24" y="432" width="320" height="64" rx="4"/><rect class="soft" x="400" y="432" width="320" height="64" rx="4"/><rect class="soft" x="776" y="432" width="320" height="64" rx="4"/>
+  <text class="body" x="44" y="458" font-weight="700">Đơn hàng / trạng thái thanh toán</text><text class="note" x="44" y="480">Hoặc lỗi nghiệp vụ có thể xử lý</text>
+  <text class="body" x="420" y="458" font-weight="700">Ảnh đạt gate + metadata</text><text class="note" x="420" y="480">Hoặc lỗi / lý do từ chối rõ ràng</text>
+  <text class="body" x="796" y="458" font-weight="700">Sản phẩm / câu trả lời có căn cứ</text><text class="note" x="796" y="480">Hoặc đề nghị bổ sung thông tin</text>
+  <path class="response" d="M184 496V544"/><path class="response" d="M560 496V544"/><path class="response" d="M936 496V544"/>
+  <rect x="24" y="550" width="1072" height="58" rx="4" fill="#fbeeec" stroke="#e5e5e0"/>
+  <text class="body accent" x="44" y="576" font-weight="700">API response → Client hiển thị kết quả, trạng thái chờ hoặc lỗi và thao tác tiếp theo</text>
+  <text class="note" x="44" y="596">AI không quyết định giá/quyền. Ảnh thử đồ không chứng minh mặc vừa. HTTP 200 không chứng minh chất lượng ảnh.</text>
+  <text class="note" x="24" y="632">JAPANO · Sổ tay phỏng vấn Junior–Middle · Lược giản từ mã nguồn đọc ngày 30/11/2026 · Không phải benchmark runtime</text>
+</svg>
