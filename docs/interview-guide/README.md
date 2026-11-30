@@ -79,6 +79,11 @@ model, API hoặc thiết bị. Khi xuất bản, dùng checkout riêng từ rem
 - `version.json` công khai ghi phiên bản, source commit và SHA-256 của từng
   file phát hành để kiểm đúng revision. Actions được ghim theo commit SHA;
   quyền ghi chỉ dành cho Pages/OIDC ở job deploy.
+- `deploy-pages.mjs` nhận đúng `artifact_id` từ bước upload và gọi Pages REST
+  API bằng GitHub token + OIDC trong môi trường runner. Script đợi trạng thái
+  thành công, dừng khi lỗi/timeout và không in token. Nó không nằm trong các
+  file của website công khai. Cách này tránh tìm lại artifact theo tên qua
+  một dịch vụ metadata riêng có thể chưa nhìn thấy gói vừa upload.
 - Sau khi deploy, kiểm cả `version.json`, file hình và hành vi của trang
   công khai trên trình duyệt không đăng nhập.
 
