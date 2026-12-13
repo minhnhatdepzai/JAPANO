@@ -50,20 +50,27 @@ jobs:
           source = Path('docs/interview-guide')
           output = Path('_site')
           output.mkdir()
-          public_files = ('index.html', 'japano-ai-fullstack.svg', 'japano-ai-fullstack.png')
+          public_files = (
+              'index.html', 'japano-ai-fullstack.svg', 'japano-ai-fullstack.png',
+              'the-nine.html', 'japano-three-flows.svg', 'the-nine-proposed-flows.svg',
+              'slides.html', 'japano-project-map.svg', 'japano-project-map.png',
+          )
           for name in public_files:
               path = source / name
               assert path.is_file() and not path.is_symlink(), name
               shutil.copyfile(path, output / name)
 
-          html = (source / 'index.html').read_text()
-          scripts = re.findall(r'<script>([\s\S]*?)</script>', html)
-          assert len(scripts) == 1, 'Expected one standalone script'
-          with tempfile.NamedTemporaryFile(suffix='.js', mode='w') as script:
-              script.write(scripts[0])
-              script.flush()
-              subprocess.run(['node', '--check', script.name], check=True)
-          ET.parse(source / 'japano-ai-fullstack.svg')
+          for name in ('index.html', 'the-nine.html', 'slides.html'):
+              html = (source / name).read_text()
+              scripts = re.findall(r'<script>([\s\S]*?)</script>', html)
+              assert len(scripts) == 1, f'Expected one standalone script in {name}'
+              with tempfile.NamedTemporaryFile(suffix='.js', mode='w') as script:
+                  script.write(scripts[0])
+                  script.flush()
+                  subprocess.run(['node', '--check', script.name], check=True)
+          for name in ('japano-ai-fullstack.svg', 'japano-three-flows.svg', 'the-nine-proposed-flows.svg', 'japano-project-map.svg'):
+              ET.parse(source / name)
+          assert (source / 'japano-project-map.png').read_bytes()[:8] == b'\x89PNG\r\n\x1a\n'
           manifest = json.loads((source / 'version.json').read_text())
           manifest['sourceCommit'] = os.environ['GITHUB_SHA']
           manifest['sha256'] = {

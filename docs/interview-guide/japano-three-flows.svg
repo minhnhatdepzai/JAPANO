@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="650" viewBox="0 0 1200 650" role="img" aria-labelledby="title desc">
+  <title id="title">Ba luồng hiện có trong source JAPANO</title>
+  <desc id="desc">Thử đồ đi từ ảnh và sản phẩm qua API, GPU, model và quality gate. Trợ lý admin đọc state và thực hiện lệnh kho có kiểm quyền, audit, undo. Content Studio tạo bản nháp, poster, phụ đề, video rồi editor và quản lý duyệt.</desc>
+  <style>text{font-family:Arial,Helvetica,sans-serif;fill:#141414}.small{font-size:14px;fill:#555}.tag{font-size:12px;font-weight:700;letter-spacing:1.1px;fill:#2e7d4f}.lane{font-size:21px;font-weight:700}.step{font-size:16px;font-weight:700}.sub{font-size:13px;fill:#555}.number{font-size:14px;font-weight:700;fill:#c43a30}.arrow{fill:#c43a30}</style>
+  <rect width="1200" height="650" fill="#f7f7f5"/>
+  <text x="40" y="45" class="tag">JAPANO / ĐÃ CÓ TRONG SOURCE</text>
+  <text x="40" y="84" font-size="31" font-weight="700">Ba luồng, ba điểm kiểm soát</text>
+  <text x="40" y="110" class="small">Có route và logic trong mã nguồn; chất lượng model và KPI kinh doanh cần đo riêng.</text>
+
+  <rect x="40" y="138" width="1120" height="145" fill="#fff" stroke="#d8d8d2"/>
+  <rect x="40" y="138" width="6" height="145" fill="#c43a30"/>
+  <text x="65" y="169" class="number">01</text><text x="92" y="169" class="lane">Thử đồ AI</text>
+  <text x="65" y="259" class="sub">Kiểm: ảnh đầu vào, tuổi/loại hàng, chất lượng ảnh ra</text>
+  <rect x="65" y="190" width="224" height="46" fill="#f7f7f5" stroke="#d8d8d2"/><text x="78" y="218" class="step">Ảnh + sản phẩm</text>
+  <path d="M297 213h38" stroke="#c43a30" stroke-width="2"/><path d="M335 213l-8-5v10z" class="arrow"/>
+  <rect x="343" y="190" width="224" height="46" fill="#f7f7f5" stroke="#d8d8d2"/><text x="356" y="218" class="step">API + CV</text>
+  <path d="M575 213h38" stroke="#c43a30" stroke-width="2"/><path d="M613 213l-8-5v10z" class="arrow"/>
+  <rect x="621" y="190" width="224" height="46" fill="#f7f7f5" stroke="#d8d8d2"/><text x="634" y="218" class="step">GPU → FASHN / FLUX</text>
+  <path d="M853 213h38" stroke="#c43a30" stroke-width="2"/><path d="M891 213l-8-5v10z" class="arrow"/>
+  <rect x="899" y="190" width="235" height="46" fill="#fbeeec" stroke="#c43a30"/><text x="912" y="218" class="step">Quality gate → kết quả</text>
+
+  <rect x="40" y="297" width="1120" height="145" fill="#fff" stroke="#d8d8d2"/>
+  <rect x="40" y="297" width="6" height="145" fill="#c43a30"/>
+  <text x="65" y="328" class="number">02</text><text x="92" y="328" class="lane">Trợ lý vận hành</text>
+  <text x="65" y="418" class="sub">Kiểm: quyền admin, biến thể, revision, request ID, audit và undo</text>
+  <rect x="65" y="349" width="224" height="46" fill="#f7f7f5" stroke="#d8d8d2"/><text x="78" y="377" class="step">Admin hỏi / ra lệnh</text>
+  <path d="M297 372h38" stroke="#c43a30" stroke-width="2"/><path d="M335 372l-8-5v10z" class="arrow"/>
+  <rect x="343" y="349" width="224" height="46" fill="#f7f7f5" stroke="#d8d8d2"/><text x="356" y="377" class="step">Đọc state hiện tại</text>
+  <path d="M575 372h38" stroke="#c43a30" stroke-width="2"/><path d="M613 372l-8-5v10z" class="arrow"/>
+  <rect x="621" y="349" width="224" height="46" fill="#f7f7f5" stroke="#d8d8d2"/><text x="634" y="377" class="step">Báo cáo / kiểm lệnh</text>
+  <path d="M853 372h38" stroke="#c43a30" stroke-width="2"/><path d="M891 372l-8-5v10z" class="arrow"/>
+  <rect x="899" y="349" width="235" height="46" fill="#fbeeec" stroke="#c43a30"/><text x="912" y="377" class="step">Ghi audit → hoàn tác</text>
+
+  <rect x="40" y="456" width="1120" height="145" fill="#fff" stroke="#d8d8d2"/>
+  <rect x="40" y="456" width="6" height="145" fill="#c43a30"/>
+  <text x="65" y="487" class="number">03</text><text x="92" y="487" class="lane">AI Content Studio</text>
+  <text x="65" y="577" class="sub">Kiểm: nguồn sản phẩm/ưu đãi, claim, Editor và Super Admin phê duyệt</text>
+  <rect x="65" y="508" width="224" height="46" fill="#f7f7f5" stroke="#d8d8d2"/><text x="78" y="536" class="step">Brief + catalog</text>
+  <path d="M297 531h38" stroke="#c43a30" stroke-width="2"/><path d="M335 531l-8-5v10z" class="arrow"/>
+  <rect x="343" y="508" width="224" height="46" fill="#f7f7f5" stroke="#d8d8d2"/><text x="356" y="536" class="step">Copy + kịch bản</text>
+  <path d="M575 531h38" stroke="#c43a30" stroke-width="2"/><path d="M613 531l-8-5v10z" class="arrow"/>
+  <rect x="621" y="508" width="224" height="46" fill="#f7f7f5" stroke="#d8d8d2"/><text x="634" y="536" class="step">Pillow / SRT / FFmpeg</text>
+  <path d="M853 531h38" stroke="#c43a30" stroke-width="2"/><path d="M891 531l-8-5v10z" class="arrow"/>
+  <rect x="899" y="508" width="235" height="46" fill="#fbeeec" stroke="#c43a30"/><text x="912" y="536" class="step">Duyệt → lịch nội bộ</text>
+  <text x="40" y="632" class="small">Không bao gồm tích hợp Pancake, Meta, n8n, kế toán hoặc đăng bài tự động.</text>
+</svg>

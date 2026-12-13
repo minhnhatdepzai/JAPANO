@@ -7,6 +7,23 @@ Trang tĩnh tiếng Việt dành cho Junior–Middle, lấy các luồng trong J
 ví dụ. Mở trực tiếp `index.html` bằng trình duyệt; toàn bộ CSS, JavaScript và
 nội dung được đóng trong một file, không cần npm, tài khoản hay Internet.
 
+[`the-nine.html`](the-nine.html) là case study phỏng vấn AI Engineer tại The
+Nine Beauty Center: ba luồng JAPANO có trong source, ba luồng đề xuất cho
+Sale/CSKH, Marketing và đối soát, lời giới thiệu 60–90 giây và 3 phút, demo
+5 phút, đối chiếu tin tuyển dụng, 20 câu hỏi phản biện và kế hoạch 30/60/90
+ngày. Hai sơ đồ SVG có thể tải riêng cho slide:
+[`japano-three-flows.svg`](japano-three-flows.svg) và
+[`the-nine-proposed-flows.svg`](the-nine-proposed-flows.svg). Trang mở offline,
+không gọi API hay chứa thông tin đăng nhập.
+
+[`slides.html`](slides.html) là bộ 6 slide trình chiếu offline và trên Pages.
+Slide 2 nhúng [hình toàn dự án](japano-project-map.svg) (có [PNG 1600 × 900](japano-project-map.png)
+để đưa vào PowerPoint); các slide tiếp theo nhúng trực tiếp ba sơ đồ luồng.
+Dùng phím ←/→, Page Up/Down, Home/End hoặc nút Trước/Tiếp. Trình duyệt có thể
+in toàn bộ slide thành PDF A4 ngang. Bản di động cho vuốt ngang trong sơ đồ.
+Hình và lời nói dựa trên checkout hiện tại; trợ lý admin và Studio đã có ở
+checkout local nhưng chưa được đưa vào `main` công khai tại lần chuẩn bị này.
+
 Hoặc phục vụ riêng thư mục này:
 
 ```bash
@@ -30,6 +47,12 @@ khôi phục bộ lọc/trạng thái đọc của trang.
 - Bản `2026.11.30.2` thêm phần nhập môn với ví dụ cửa hàng, tám thuật ngữ và
   bốn mô phỏng × sáu bước. Mỗi bước giải thích việc đang diễn ra, đầu vào và
   đầu ra bằng ngôn ngữ đơn giản; phần kỹ thuật được mở riêng khi cần.
+- Bản `2026.12.13.1` thêm trang The Nine. Các tích hợp Pancake, Meta, n8n,
+  kế toán và model media mới trong trang này là **đề xuất**, chưa có trong
+  JAPANO. Mô tả hiện trạng được rà lại từ source ngày 13/12/2026; không phải
+  kiểm thử production hoặc kết quả KPI tại The Nine.
+- Bản `2026.12.13.2` thêm slide và hình tổng quan năm nhánh nghiệp vụ từ
+  source. Slide 5 tách rõ kiến trúc đề xuất The Nine khỏi tính năng JAPANO.
 - Mũi tên tổng quan có chuyển động bật/tắt. Bộ mô phỏng có chạy/dừng, trước/
   tiếp, chọn trực tiếp bước, chạy lại và tốc độ 1,5/4/7 giây. Chuyển luồng,
   cuộn ra ngoài hoặc ẩn tab sẽ dừng mô phỏng. Cài đặt giảm chuyển động của
@@ -73,7 +96,7 @@ model, API hoặc thiết bị. Khi xuất bản, dùng checkout riêng từ rem
 - Push lên `main` thay đổi trong `docs/interview-guide/**` hoặc workflow sẽ
   phát hành lại; cũng có thể chạy thủ công workflow trong tab Actions.
 - Action checkout thư mục sổ tay, kiểm cú pháp JavaScript/SVG và đóng gói
-  bằng danh sách cho phép: `index.html`, hai hình, `version.json`, `.nojekyll`.
+  bằng danh sách cho phép: ba HTML, bốn SVG, hai PNG, `version.json`, `.nojekyll`.
   README, mã nguồn ứng dụng, cấu hình runtime và các dữ liệu khác không nằm
   trong artifact Pages. Không cần npm install hoặc build app.
 - `version.json` công khai ghi phiên bản, source commit và SHA-256 của từng
@@ -87,7 +110,31 @@ model, API hoặc thiết bị. Khi xuất bản, dùng checkout riêng từ rem
 - Sau khi deploy, kiểm cả `version.json`, file hình và hành vi của trang
   công khai trên trình duyệt không đăng nhập.
 
-## Kết quả kiểm chứng (30/11/2026)
+## Kết quả kiểm chứng
+
+### Trang The Nine (13/12/2026)
+
+- Kiểm tham chiếu link/ảnh, 20 câu hỏi, parse ba SVG và đóng gói Pages trong
+  thư mục tạm: artifact chỉ có hai HTML, ba SVG, một PNG và manifest.
+- Chromium/Playwright mở trang offline ở 1440 × 900, 390 × 844 và 320 × 700:
+  ảnh tải đủ, không có lỗi JavaScript hoặc tràn trang ngang. Đã xem ảnh chụp
+  desktop và mobile; sơ đồ có hướng dẫn vuốt ngang ở màn hẹp. Liên kết từ
+  `index.html` hoạt động.
+- PDF A4 in đủ đáp án của 20 câu hỏi và trả lại trạng thái đóng/mở sau khi in.
+  Đây là kiểm trang tĩnh trên Chromium Linux; chưa kiểm Firefox, Safari, máy
+  thật, API The Nine hay hiệu quả kinh doanh.
+
+### Slide toàn dự án (13/12/2026)
+
+- Bản đồ SVG và PNG 1600 × 900 có năm nhánh từ checkout local. Slide dùng cả
+  sơ đồ full-stack gốc, ba luồng JAPANO và ba luồng đề xuất The Nine.
+- Chromium/Playwright kiểm 6 slide, link từ sổ tay, điều hướng nút và bàn
+  phím, deep link, tải đủ bốn ảnh, không lỗi JavaScript/tràn trang ngang tại
+  1440 × 900, 390 × 844 và 320 × 700. Đã xem ảnh desktop và mobile.
+- PDF A4 ngang có 6 trang. Kiểm trong browser Linux, chưa kiểm máy chiếu,
+  Safari/Firefox hoặc trình duyệt điện thoại thật.
+
+### Sổ tay gốc (30/11/2026)
 
 - Bản có chuyển động qua thêm 43 kiểm tra: giải thích nhập môn, glossary,
   chọn từng bước ở cả bốn luồng, chạy/dừng/chạy lại, thay tốc độ, kết thúc,

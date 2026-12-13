@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="740" viewBox="0 0 1200 740" role="img" aria-labelledby="title desc">
+  <title id="title">Ba luồng đề xuất cho The Nine Beauty Center</title>
+  <desc id="desc">Luồng một từ Pancake và Meta qua webhook, CRM, AI gợi ý đến Sale và CSKH. Luồng hai từ brief qua AI tạo nháp, Editor, quản lý duyệt và n8n hoặc Make đăng Meta. Luồng ba đối soát lead, lịch hẹn, giao dịch, kế toán thành dashboard và cảnh báo.</desc>
+  <style>text{font-family:Arial,Helvetica,sans-serif;fill:#141414}.small{font-size:14px;fill:#555}.tag{font-size:12px;font-weight:700;letter-spacing:1.1px;fill:#2c5c8a}.lane{font-size:21px;font-weight:700}.step{font-size:16px;font-weight:700}.sub{font-size:13px;fill:#555}.number{font-size:14px;font-weight:700;fill:#c43a30}.arrow{fill:#c43a30}</style>
+  <rect width="1200" height="740" fill="#f7f7f5"/>
+  <text x="40" y="45" class="tag">THE NINE / ĐỀ XUẤT TRIỂN KHAI</text>
+  <text x="40" y="84" font-size="31" font-weight="700">Từ lead đến nội dung và doanh thu đối soát</text>
+  <text x="40" y="110" class="small">Cần khảo sát API, quyền dữ liệu, KPI và chính sách duyệt trước khi triển khai.</text>
+
+  <rect x="40" y="142" width="1120" height="168" fill="#fff" stroke="#d8d8d2"/>
+  <rect x="40" y="142" width="6" height="168" fill="#2c5c8a"/>
+  <text x="65" y="173" class="number">01</text><text x="92" y="173" class="lane">Sale / Telesale / CSKH</text>
+  <text x="65" y="284" class="sub">Chặn: webhook giả/trùng, trả lời y khoa không có duyệt, lead quá SLA</text>
+  <rect x="65" y="195" width="224" height="57" fill="#eef3f8" stroke="#2c5c8a"/><text x="78" y="222" class="step">Pancake / Meta</text><text x="78" y="241" class="sub">Sự kiện khách</text>
+  <path d="M297 223h38" stroke="#c43a30" stroke-width="2"/><path d="M335 223l-8-5v10z" class="arrow"/>
+  <rect x="343" y="195" width="224" height="57" fill="#f7f7f5" stroke="#d8d8d2"/><text x="356" y="222" class="step">Webhook → CRM</text><text x="356" y="241" class="sub">Xác thực · chống trùng</text>
+  <path d="M575 223h38" stroke="#c43a30" stroke-width="2"/><path d="M613 223l-8-5v10z" class="arrow"/>
+  <rect x="621" y="195" width="224" height="57" fill="#f7f7f5" stroke="#d8d8d2"/><text x="634" y="222" class="step">AI gợi ý / phân tuyến</text><text x="634" y="241" class="sub">Nguồn đã duyệt</text>
+  <path d="M853 223h38" stroke="#c43a30" stroke-width="2"/><path d="M891 223l-8-5v10z" class="arrow"/>
+  <rect x="899" y="195" width="235" height="57" fill="#fbeeec" stroke="#c43a30"/><text x="912" y="222" class="step">Nhân viên xử lý</text><text x="912" y="241" class="sub">SLA · kết quả · tái chăm sóc</text>
+
+  <rect x="40" y="325" width="1120" height="168" fill="#fff" stroke="#d8d8d2"/>
+  <rect x="40" y="325" width="6" height="168" fill="#2c5c8a"/>
+  <text x="65" y="356" class="number">02</text><text x="92" y="356" class="lane">Marketing / Editor</text>
+  <text x="65" y="467" class="sub">Chặn: ưu đãi chưa xác minh, ảnh minh họa như kết quả thực tế, đăng khi chưa duyệt</text>
+  <rect x="65" y="378" width="224" height="57" fill="#eef3f8" stroke="#2c5c8a"/><text x="78" y="405" class="step">Brief + brand</text><text x="78" y="424" class="sub">Dịch vụ · giá · claim</text>
+  <path d="M297 406h38" stroke="#c43a30" stroke-width="2"/><path d="M335 406l-8-5v10z" class="arrow"/>
+  <rect x="343" y="378" width="224" height="57" fill="#f7f7f5" stroke="#d8d8d2"/><text x="356" y="405" class="step">AI tạo bản nháp</text><text x="356" y="424" class="sub">Copy · ảnh · video · phụ đề</text>
+  <path d="M575 406h38" stroke="#c43a30" stroke-width="2"/><path d="M613 406l-8-5v10z" class="arrow"/>
+  <rect x="621" y="378" width="224" height="57" fill="#fbeeec" stroke="#c43a30"/><text x="634" y="405" class="step">Editor → quản lý</text><text x="634" y="424" class="sub">Sửa · kiểm · phê duyệt</text>
+  <path d="M853 406h38" stroke="#c43a30" stroke-width="2"/><path d="M891 406l-8-5v10z" class="arrow"/>
+  <rect x="899" y="378" width="235" height="57" fill="#f7f7f5" stroke="#d8d8d2"/><text x="912" y="405" class="step">n8n / Make → Meta</text><text x="912" y="424" class="sub">Lịch · post ID · trạng thái</text>
+
+  <rect x="40" y="508" width="1120" height="168" fill="#fff" stroke="#d8d8d2"/>
+  <rect x="40" y="508" width="6" height="168" fill="#2c5c8a"/>
+  <text x="65" y="539" class="number">03</text><text x="92" y="539" class="lane">Dashboard / kế toán</text>
+  <text x="65" y="650" class="sub">Chặn: đồng nhất giá trị đơn với tiền đã thu; số liệu không nguồn hoặc thiếu kỳ đo</text>
+  <rect x="65" y="561" width="224" height="57" fill="#eef3f8" stroke="#2c5c8a"/><text x="78" y="588" class="step">Lead + lịch hẹn</text><text x="78" y="607" class="sub">Nguồn · nhân viên · thời điểm</text>
+  <path d="M297 589h38" stroke="#c43a30" stroke-width="2"/><path d="M335 589l-8-5v10z" class="arrow"/>
+  <rect x="343" y="561" width="224" height="57" fill="#f7f7f5" stroke="#d8d8d2"/><text x="356" y="588" class="step">Giao dịch + kế toán</text><text x="356" y="607" class="sub">Thu · hoàn · đối chiếu ID</text>
+  <path d="M575 589h38" stroke="#c43a30" stroke-width="2"/><path d="M613 589l-8-5v10z" class="arrow"/>
+  <rect x="621" y="561" width="224" height="57" fill="#fbeeec" stroke="#c43a30"/><text x="634" y="588" class="step">Đối soát / cảnh báo</text><text x="634" y="607" class="sub">Chênh lệch · quá SLA</text>
+  <path d="M853 589h38" stroke="#c43a30" stroke-width="2"/><path d="M891 589l-8-5v10z" class="arrow"/>
+  <rect x="899" y="561" width="235" height="57" fill="#f7f7f5" stroke="#d8d8d2"/><text x="912" y="588" class="step">Dashboard có nguồn</text><text x="912" y="607" class="sub">KPI · kỳ đo · người xử lý</text>
+  <text x="40" y="716" class="small">Mũi tên biểu diễn thiết kế dự kiến, không phải tích hợp đang chạy trong JAPANO.</text>
+</svg>

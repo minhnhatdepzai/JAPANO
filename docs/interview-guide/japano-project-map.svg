@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Toàn cảnh kiến trúc dự án JAPANO</title>
+  <desc id="desc">Ba giao diện web mua sắm, Android và admin cùng đi qua Express API. Năm nhánh nghiệp vụ gồm thương mại, thử đồ và thị giác máy tính, Ori và gợi ý, trải nghiệm Nhật Bản, trợ lý admin và Content Studio. Tầng dưới là dữ liệu, kiểm soát và hạ tầng local.</desc>
+  <style>
+    text{font-family:Arial,Helvetica,sans-serif;fill:#141414}.eyebrow{font-size:14px;font-weight:700;letter-spacing:2px;fill:#9e2b23}.title{font-size:38px;font-weight:700;letter-spacing:-1px}.sub{font-size:16px;fill:#555}.section{font-size:13px;font-weight:700;letter-spacing:1.5px;fill:#686868}.head{font-size:24px;font-weight:700}.card-title{font-size:21px;font-weight:700}.body{font-size:16px}.muted{font-size:14px;fill:#555}.label{font-size:12px;font-weight:700;letter-spacing:1px;fill:#2e7d4f}.arrow{fill:#c43a30}.rule{stroke:#d8d8d2;stroke-width:1}
+  </style>
+  <rect width="1600" height="900" fill="#f7f7f5"/>
+  <text x="48" y="49" class="eyebrow">JAPANO / BẢN ĐỒ DỰ ÁN</text>
+  <text x="48" y="98" class="title">Một nền tảng thương mại, nhiều luồng AI có kiểm soát</text>
+  <text x="48" y="126" class="sub">Sơ đồ từ mã nguồn: mô tả kiến trúc và khả năng, không phải số liệu chất lượng hoặc trạng thái production.</text>
+
+  <text x="48" y="161" class="section">GIAO DIỆN VÀ ĐIỂM VÀO</text>
+  <rect x="48" y="177" width="284" height="102" fill="#fff" stroke="#d8d8d2"/>
+  <rect x="48" y="177" width="5" height="102" fill="#c43a30"/>
+  <text x="67" y="214" class="head">Web mua sắm</text><text x="67" y="242" class="muted">Catalog · giỏ · checkout</text><text x="67" y="263" class="muted">BFF cùng origin</text>
+  <rect x="348" y="177" width="284" height="102" fill="#fff" stroke="#d8d8d2"/>
+  <rect x="348" y="177" width="5" height="102" fill="#c43a30"/>
+  <text x="367" y="214" class="head">Android</text><text x="367" y="242" class="muted">Mua hàng · thử đồ</text><text x="367" y="263" class="muted">Trải nghiệm Nhật Bản</text>
+  <rect x="648" y="177" width="284" height="102" fill="#fff" stroke="#d8d8d2"/>
+  <rect x="648" y="177" width="5" height="102" fill="#c43a30"/>
+  <text x="667" y="214" class="head">Admin</text><text x="667" y="242" class="muted">Vận hành · kho · báo cáo</text><text x="667" y="263" class="muted">AI Content Studio</text>
+  <path d="M950 228h47" stroke="#c43a30" stroke-width="3"/><path d="M997 228l-12-7v14z" class="arrow"/>
+  <rect x="1015" y="177" width="537" height="102" fill="#fbeeec" stroke="#c43a30" stroke-width="2"/>
+  <text x="1039" y="214" class="head">Express API</text><text x="1039" y="242" class="body">Xác thực · phân quyền · validation</text><text x="1039" y="264" class="muted">Logic nghiệp vụ giữ giá, tồn kho, trạng thái đơn và quyền ghi</text>
+
+  <path d="M1282 279v28H190" fill="none" stroke="#c43a30" stroke-width="2"/>
+  <path d="M190 307h1246" stroke="#c43a30" stroke-width="2"/>
+  <path d="M190 307v28M502 307v28M814 307v28M1126 307v28M1436 307v28" stroke="#c43a30" stroke-width="2"/>
+  <path d="M190 337l-6-10h12zM502 337l-6-10h12zM814 337l-6-10h12zM1126 337l-6-10h12zM1436 337l-6-10h12z" class="arrow"/>
+  <text x="48" y="298" class="section">NĂM NHÁNH SẢN PHẨM VÀ NGHIỆP VỤ</text>
+
+  <rect x="48" y="348" width="284" height="327" fill="#fff" stroke="#d8d8d2"/>
+  <rect x="48" y="348" width="284" height="6" fill="#c43a30"/>
+  <text x="66" y="384" class="label">01 / COMMERCE</text><text x="66" y="420" class="card-title">Mua hàng</text>
+  <text x="66" y="457" class="body">Catalog · biến thể · giỏ</text><text x="66" y="484" class="body">Voucher · checkout · đơn</text><text x="66" y="511" class="body">COD · Stripe/VNPay test</text>
+  <line x1="66" x2="314" y1="544" y2="544" class="rule"/><text x="66" y="574" class="muted">Server tính tiền và kiểm tồn.</text><text x="66" y="598" class="muted">Đơn giữ snapshot tại lúc mua.</text><text x="66" y="622" class="muted">Thanh toán có trạng thái riêng.</text>
+
+  <rect x="348" y="348" width="284" height="327" fill="#fff" stroke="#d8d8d2"/>
+  <rect x="348" y="348" width="284" height="6" fill="#c43a30"/>
+  <text x="366" y="384" class="label">02 / COMPUTER VISION</text><text x="366" y="420" class="card-title">Thử đồ AI</text>
+  <text x="366" y="457" class="body">Ảnh + trang phục · kiểm ảnh</text><text x="366" y="484" class="body">CV · GPU queue/arbiter</text><text x="366" y="511" class="body">FASHN/FLUX theo ca</text>
+  <line x1="366" x2="614" y1="544" y2="544" class="rule"/><text x="366" y="574" class="muted">Quality gate nhận hoặc từ chối.</text><text x="366" y="598" class="muted">Số đo và thử đồ là hai việc.</text><text x="366" y="622" class="muted">Có nhánh video từ kết quả.</text>
+
+  <rect x="648" y="348" width="284" height="327" fill="#fff" stroke="#d8d8d2"/>
+  <rect x="648" y="348" width="284" height="6" fill="#c43a30"/>
+  <text x="666" y="384" class="label">03 / DISCOVERY</text><text x="666" y="420" class="card-title">Ori &amp; gợi ý</text>
+  <text x="666" y="457" class="body">Hỏi đáp theo catalog</text><text x="666" y="484" class="body">Hành vi + đặc trưng</text><text x="666" y="511" class="body">Lọc/xếp hạng sản phẩm</text>
+  <line x1="666" x2="914" y1="544" y2="544" class="rule"/><text x="666" y="574" class="muted">Grounding giá và tồn từ state.</text><text x="666" y="598" class="muted">LLM chỉ diễn đạt có giới hạn.</text><text x="666" y="622" class="muted">Chưa là RAG tài liệu đầy đủ.</text>
+
+  <rect x="948" y="348" width="284" height="327" fill="#fff" stroke="#d8d8d2"/>
+  <rect x="948" y="348" width="284" height="6" fill="#c43a30"/>
+  <text x="966" y="384" class="label">04 / EXPERIENCE</text><text x="966" y="420" class="card-title">Khám phá Nhật Bản</text>
+  <text x="966" y="457" class="body">Điểm đến · ảnh bối cảnh</text><text x="966" y="484" class="body">Ghép người vào cảnh</text><text x="966" y="511" class="body">Video chuyển động ngắn</text>
+  <line x1="966" x2="1214" y1="544" y2="544" class="rule"/><text x="966" y="574" class="muted">Luồng media riêng, có kiểm</text><text x="966" y="598" class="muted">đầu vào và tài nguyên GPU.</text><text x="966" y="622" class="muted">Chất lượng cần xem ảnh thực.</text>
+
+  <rect x="1248" y="348" width="304" height="327" fill="#fff" stroke="#d8d8d2"/>
+  <rect x="1248" y="348" width="304" height="6" fill="#c43a30"/>
+  <text x="1266" y="384" class="label">05 / ADMIN OPERATIONS</text><text x="1266" y="420" class="card-title">Trợ lý &amp; Studio</text>
+  <text x="1266" y="457" class="body">Báo cáo shop · lệnh kho</text><text x="1266" y="484" class="body">Audit · idempotency · undo</text><text x="1266" y="511" class="body">Nội dung · poster · video</text>
+  <line x1="1266" x2="1534" y1="544" y2="544" class="rule"/><text x="1266" y="574" class="muted">Editor và quản lý duyệt.</text><text x="1266" y="598" class="muted">Lịch nội bộ; chưa tự đăng.</text><text x="1266" y="622" class="muted">Lệnh tiền có route riêng.</text>
+
+  <text x="48" y="713" class="section">DỮ LIỆU, KIỂM SOÁT VÀ HẠ TẦNG</text>
+  <rect x="48" y="728" width="490" height="110" fill="#fff" stroke="#d8d8d2"/>
+  <text x="68" y="761" class="card-title">Dữ liệu nghiệp vụ</text><text x="68" y="789" class="body">Catalog · đơn · hành vi · media</text><text x="68" y="815" class="muted">Store ↔ MongoDB; JSON fallback cho demo</text>
+  <rect x="555" y="728" width="490" height="110" fill="#fff" stroke="#d8d8d2"/>
+  <text x="575" y="761" class="card-title">Cổng kiểm soát</text><text x="575" y="789" class="body">Auth/role · schema · revision · audit</text><text x="575" y="815" class="muted">Quality gate, duyệt nội dung và hoàn tác có điều kiện</text>
+  <rect x="1062" y="728" width="490" height="110" fill="#fff" stroke="#d8d8d2"/>
+  <text x="1082" y="761" class="card-title">AI và phát hành</text><text x="1082" y="789" class="body">Ollama local · GPU workers · Docker</text><text x="1082" y="815" class="muted">Artifact/model và runtime cần kiểm chứng riêng</text>
+  <text x="48" y="858" class="muted">Năm nhánh từ checkout JAPANO ngày 13.12.2026 · Không gồm tích hợp Pancake/Meta/n8n/kế toán.</text>
+  <text x="48" y="881" class="muted">Trợ lý admin và Studio đã có trong checkout local, chưa có trên GitHub main ở lần phát hành slide này.</text>
+</svg>
